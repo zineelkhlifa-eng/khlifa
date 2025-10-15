@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الوحدات الغذائية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            color: var(--secondary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Calculator Card */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            color: var(--accent);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus, input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--gray), #475569);
+        }
+
+        .btn-reset:hover {
+            box-shadow: 0 8px 20px rgba(100, 116, 139, 0.3);
+        }
+
+        /* Results Section */
+        .results {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .results h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .calories-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .nutrients {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nutrient-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nutrient-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 5px 0;
+        }
+
+        .nutrient-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Food Database */
+        .food-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .food-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-item:hover {
+            background: var(--light);
+        }
+
+        .food-item span {
+            font-weight: 600;
+        }
+
+        .food-calories {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* Scrollbar styling */
+        .food-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .food-list::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 4px;
+        }
+
+        .food-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .food-list::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-apple-alt"></i>
+            </div>
+            <h1>حاسبة الوحدات الغذائية</h1>
+            <p class="subtitle">احسب السعرات الحرارية والقيم الغذائية لأطعمةك المفضلة بدقة وسهولة</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Calculator Section -->
+            <div class="card">
+                <h2><i class="fas fa-calculator"></i> حاسبة السعرات الحرارية</h2>
+                <form id="calculatorForm">
+                    <div class="form-group">
+                        <label for="foodName">اسم الطعام:</label>
+                        <input type="text" id="foodName" placeholder="أدخل اسم الطعام" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodType">نوع الطعام:</label>
+                        <select id="foodType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="fruit">فواكه</option>
+                            <option value="vegetable">خضروات</option>
+                            <option value="meat">لحوم</option>
+                            <option value="dairy">ألبان</option>
+                            <option value="grain">حبوب</option>
+                            <option value="snack">وجبات خفيفة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">الكمية (جرام):</label>
+                        <input type="number" id="quantity" min="1" value="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="caloriesPer100g">السعرات لكل 100 جرام:</label>
+                        <input type="number" id="caloriesPer100g" min="0" step="0.1" placeholder="أدخل السعرات" required>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fas fa-calculator"></i> احسب</button>
+                    <button type="button" id="resetBtn" class="btn btn-reset"><i class="fas fa-redo"></i> إعادة تعيين</button>
+                </form>
+                
+                <!-- Results -->
+                <div class="results" id="results" style="display: none;">
+                    <h3><i class="fas fa-chart-pie"></i> النتائج</h3>
+                    <div class="calories-display" id="totalCalories">0</div>
+                    <p>السعرات الحرارية الإجمالية</p>
+                    
+                    <div class="nutrients">
+                        <div class="nutrient-item">
+                            <div class="nutrient-value" id="protein">0</div>
+                            <div class="nutrient-label">بروتين (جم)</div>
+                        </div>
+                        <div class="nutrient-item">
+                            <div class="nutrient-value" id="carbs">0</div>
+                            <div class="nutrient-label">كربوهيدرات (جم)</div>
+                        </div>
+                        <div class="nutrient-item">
+                            <div class="nutrient-value" id="fat">0</div>
+                            <div class="nutrient-label">دهون (جم)</div>
+                        </div>
+                        <div class="nutrient-item">
+                            <div class="nutrient-value" id="fiber">0</div>
+                            <div class="nutrient-label">ألياف (جم)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Food Database Section -->
+            <div class="card">
+                <h2><i class="fas fa-database"></i> قاعدة بيانات الأطعمة</h2>
+                <div class="form-group">
+                    <label for="searchFood">ابحث عن طعام:</label>
+                    <input type="text" id="searchFood" placeholder="ابحث عن طعام في قاعدة البيانات...">
+                </div>
+                
+                <div class="food-list" id="foodList">
+                    <!-- Food items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 حاسبة الوحدات الغذائية. جميع الحقوق محفوظة.</p>
+            <p>تم تصميم هذا الموقع لأغراض تعليمية وتثقيفية</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample food database
+        const foodDatabase = [
+            { name: "تفاح", calories: 52, protein: 0.3, carbs: 14, fat: 0.2, fiber: 2.4, type: "fruit" },
+            { name: "موز", calories: 89, protein: 1.1, carbs: 23, fat: 0.3, fiber: 2.6, type: "fruit" },
+            { name: "برتقال", calories: 47, protein: 0.9, carbs: 12, fat: 0.1, fiber: 2.4, type: "fruit" },
+            { name: "جزر", calories: 41, protein: 0.9, carbs: 10, fat: 0.2, fiber: 2.8, type: "vegetable" },
+            { name: "بطاطس", calories: 77, protein: 2, carbs: 17, fat: 0.1, fiber: 2.2, type: "vegetable" },
+            { name: "دجاج", calories: 165, protein: 31, carbs: 0, fat: 3.6, fiber: 0, type: "meat" },
+            { name: "لحم بقري", calories: 250, protein: 26, carbs: 0, fat: 15, fiber: 0, type: "meat" },
+            { name: "حليب", calories: 42, protein: 3.4, carbs: 5, fat: 1, fiber: 0, type: "dairy" },
+            { name: "جبن", calories: 402, protein: 25, carbs: 1.3, fat: 33, fiber: 0, type: "dairy" },
+            { name: "أرز", calories: 130, protein: 2.7, carbs: 28, fat: 0.3, fiber: 0.4, type: "grain" },
+            { name: "خبز", calories: 265, protein: 9, carbs: 49, fat: 3.2, fiber: 2.7, type: "grain" },
+            { name: "شوكولاتة", calories: 546, protein: 4.9, carbs: 61, fat: 31, fiber: 3.4, type: "snack" },
+            { name: "بطاطس مقلية", calories: 312, protein: 3.4, carbs: 41, fat: 15, fiber: 3.8, type: "snack" }
+        ];
+
+        // DOM Elements
+        const calculatorForm = document.getElementById('calculatorForm');
+        const resultsDiv = document.getElementById('results');
+        const totalCaloriesEl = document.getElementById('totalCalories');
+        const proteinEl = document.getElementById('protein');
+        const carbsEl = document.getElementById('carbs');
+        const fatEl = document.getElementById('fat');
+        const fiberEl = document.getElementById('fiber');
+        const searchFoodInput = document.getElementById('searchFood');
+        const foodListEl = document.getElementById('foodList');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Display food database
+        function displayFoodList(foods) {
+            foodListEl.innerHTML = '';
+            foods.forEach(food => {
+                const foodItem = document.createElement('div');
+                foodItem.className = 'food-item';
+                foodItem.innerHTML = `
+                    <span>${food.name}</span>
+                    <span class="food-calories">${food.calories} سعرة/100جم</span>
+                `;
+                foodItem.addEventListener('click', () => {
+                    document.getElementById('foodName').value = food.name;
+                    document.getElementById('caloriesPer100g').value = food.calories;
+                    // Auto-calculate when food is selected
+                    calculateNutrition();
+                });
+                foodListEl.appendChild(foodItem);
+            });
+        }
+
+        // Calculate nutrition values
+        function calculateNutrition() {
+            const quantity = parseFloat(document.getElementById('quantity').value) || 100;
+            const caloriesPer100g = parseFloat(document.getElementById('caloriesPer100g').value) || 0;
+            
+            if (caloriesPer100g <= 0) {
+                alert('الرجاء إدخال قيمة صحيحة للسعرات الحرارية');
+                return;
+            }
+
+            const totalCalories = (caloriesPer100g * quantity) / 100;
+            
+            // For simplicity, we'll estimate other nutrients based on calories
+            // In a real app, you'd have a complete database with all nutrients
+            const protein = ((totalCalories * 0.2) / 4).toFixed(1); // 20% of calories from protein
+            const carbs = ((totalCalories * 0.5) / 4).toFixed(1);  // 50% of calories from carbs
+            const fat = ((totalCalories * 0.3) / 9).toFixed(1);    // 30% of calories from fat
+            const fiber = (totalCalories * 0.01).toFixed(1);       // Rough estimate
+
+            // Display results
+            totalCaloriesEl.textContent = Math.round(totalCalories);
+            proteinEl.textContent = protein;
+            carbsEl.textContent = carbs;
+            fatEl.textContent = fat;
+            fiberEl.textContent = fiber;
+            resultsDiv.style.display = 'block';
+        }
+
+        // Filter food database based on search
+        function filterFoodList() {
+            const searchTerm = searchFoodInput.value.toLowerCase();
+            const filteredFoods = foodDatabase.filter(food => 
+                food.name.toLowerCase().includes(searchTerm)
+            );
+            displayFoodList(filteredFoods);
+        }
+
+        // Event Listeners
+        calculatorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateNutrition();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            calculatorForm.reset();
+            resultsDiv.style.display = 'none';
+        });
+
+        searchFoodInput.addEventListener('input', filterFoodList);
+
+        // Initialize food list
+        displayFoodList(foodDatabase);
+
+        // Auto-calculate when quantity or calories change
+        document.getElementById('quantity').addEventListener('input', calculateNutrition);
+        document.getElementById('caloriesPer100g').addEventListener('input', calculateNutrition);
+    </script>
+    <nav>
+
+    </nav>
+</body>
+</html>
